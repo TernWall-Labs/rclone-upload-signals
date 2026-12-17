@@ -12,6 +12,8 @@ A script writes files to an `rclone mount`, closes them, then unmounts or stops 
 
 Ask `vfs/stats` every 0.1 seconds. Wait until `uploadsQueued` and `uploadsInProgress` have both read zero on every answer for 10 seconds in a row.
 
+> **Not tested yet, added 17 December 2026:** a program that changes part of a large file that is not in the rclone cache. rclone then downloads the rest of the file before it queues the upload. Both counters may read zero during that time, for longer than 10 seconds. We are testing this now. Until then, do not rely on this rule for such files.
+
 A signal is **early** when it says done while a file on the server is still missing or wrong.
 
 | Signal | Delay 5 s, full run | Delay 5 s, repeat run | Delay 0, full run | Delay 0, repeat run |
