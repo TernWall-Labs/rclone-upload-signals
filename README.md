@@ -12,7 +12,7 @@ A script writes files to an `rclone mount`, closes them, then unmounts or stops 
 
 Ask `vfs/stats` every 0.1 seconds. Wait until `uploadsQueued` and `uploadsInProgress` have both read zero on every answer for 10 seconds in a row.
 
-> **Not tested yet, added 17 December 2026:** a program that changes part of a large file that is not in the rclone cache. rclone then downloads the rest of the file before it queues the upload. Both counters may read zero during that time, for longer than 10 seconds. We are testing this now. Until then, do not rely on this rule for such files.
+> **Correction, 17 December 2026. This rule can be wrong.** It fails when a program changes part of a large file that is not in the rclone cache. rclone then downloads the rest of the file before it queues the upload, and both counters read zero during that time. In one check, a small edit to a 64 MiB file over a 2 MiB/s link, both read zero for 31 seconds while the change was not on the server. The trials below did not include such a file. Do not use the rule or `loop-v2.sh` where files may be edited in place. We are testing a safer rule and will update this page.
 
 A signal is **early** when it says done while a file on the server is still missing or wrong.
 
