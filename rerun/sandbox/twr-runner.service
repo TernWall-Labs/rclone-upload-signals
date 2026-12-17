@@ -1,0 +1,28 @@
+# TernWall Labs, rclone upload signals: the resumable runner for one run.
+# Contract: ../INTERFACE.md draft 0.2, "The runner as a service".
+# install.sh copies this file to /etc/systemd/system/ and writes /etc/twr-runner.env
+# (TWR_RUN, TWR_BUNDLE, TWR_RESULTS, TWR_TRIAL_TIMEOUT). No % specifiers on purpose.
+# run_all.py exits 0 when DONE exists, so it never runs a trial again after the end,
+# and exits 3 when STOPPED exists (RestartPreventExitStatus keeps it stopped).
+[Unit]
+Description=TernWall Labs rclone upload signals runner
+After=local-fs.target
+StartLimitIntervalSec=3600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=root
+EnvironmentFile=/etc/twr-runner.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+WorkingDirectory=/var/tmp
+ExecStartPre=/bin/mkdir -p /var/tmp/twr
+ExecStart=/usr/bin/python3 -B ${TWR_BUNDLE}/run_all.py --run ${TWR_RUN} --bundle ${TWR_BUNDLE} --results ${TWR_RESULTS} --trial-timeout ${TWR_TRIAL_TIMEOUT}
+Restart=on-failure
+RestartSec=30
+RestartPreventExitStatus=3
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

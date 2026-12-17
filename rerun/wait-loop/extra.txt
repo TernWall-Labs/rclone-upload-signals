@@ -1,0 +1,30 @@
+== never_back: vfs/stats from the poller
+twl-w01-x004 large t+1.3s uploadsQueued 1 uploadsInProgress 0 erroredFiles 0
+twl-w01-x004 large t+6.3s uploadsQueued 0 uploadsInProgress 1 erroredFiles 0
+twl-w01-x004 large t+30.3s uploadsQueued 0 uploadsInProgress 1 erroredFiles 0
+twl-w01-x004 large t+60.3s uploadsQueued 0 uploadsInProgress 1 erroredFiles 0
+twl-w01-x004 large t+120.3s uploadsQueued 0 uploadsInProgress 1 erroredFiles 0
+twl-w01-x004 large t+200.3s uploadsQueued 0 uploadsInProgress 1 erroredFiles 0
+twl-w01-x004 large t+299.3s uploadsQueued 0 uploadsInProgress 1 erroredFiles 0
+twl-w01-x004 last poll t+299.3s uploadsQueued 0 uploadsInProgress 1 erroredFiles 0
+twl-w01-x005 small t+1.6s uploadsQueued 500 uploadsInProgress 0 erroredFiles 0
+twl-w01-x005 small t+6.6s uploadsQueued 496 uploadsInProgress 4 erroredFiles 0
+twl-w01-x005 small t+30.6s uploadsQueued 496 uploadsInProgress 4 erroredFiles 0
+twl-w01-x005 small t+60.6s uploadsQueued 496 uploadsInProgress 4 erroredFiles 0
+twl-w01-x005 small t+120.6s uploadsQueued 496 uploadsInProgress 4 erroredFiles 0
+twl-w01-x005 small t+200.6s uploadsQueued 496 uploadsInProgress 4 erroredFiles 0
+twl-w01-x005 small t+299.6s uploadsQueued 496 uploadsInProgress 4 erroredFiles 0
+twl-w01-x005 last poll t+299.6s uploadsQueued 496 uploadsInProgress 4 erroredFiles 0
+
+== first answer the loop got after time zero (kinds m, u, k)
+k hold0 trials 10 first answer ms after t0: min 12.5 max 70.2 values {'false': 10}
+k lie trials 3 first answer ms after t0: min 20.2 max 45.6 values {'true': 3}
+k no_writes trials 3 first answer ms after t0: min 16.2 max 43.2 values {'true': 3}
+m large trials 30 first answer ms after t0: min 10.7 max 89.6 values {'false': 30}
+m rename trials 30 first answer ms after t0: min 12.3 max 60.4 values {'false': 30}
+m replace trials 30 first answer ms after t0: min 13.6 max 83.6 values {'false': 29, 'true': 1}
+m small trials 30 first answer ms after t0: min 11.4 max 45.0 values {'false': 30}
+u large trials 3 first answer ms after t0: min 18.3 max 160.4 values {'false': 3}
+u rename trials 3 first answer ms after t0: min 105.2 max 697.6 values {'false': 3}
+u replace trials 3 first answer ms after t0: min 16.9 max 20.6 values {'false': 3}
+u small trials 3 first answer ms after t0: min 14.2 max 69.9 values {'false': 3}
